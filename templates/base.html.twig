@@ -1,23 +1,56 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mon Site{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
 
-        {% block javascripts %}
-        {% endblock %}
+    {# ── Navbar ───────────────────────────────────────────────────── #}
+    <nav class="bg-purple-700 text-white px-6 py-4">
+        <div class="max-w-3xl mx-auto flex items-center gap-6">
 
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
+            <span class="font-bold text-lg">MonSite</span>
+
+            {#
+              app.request.attributes.get('_route') retourne
+              le nom de la route courante, ex: 'accueil', 'a_propos'...
+              On s'en sert pour mettre le lien actif en surbrillance.
+            #}
+            {% set route = app.request.attributes.get('_route') %}
+
+            <a href="{{ path('accueil') }}"
+               class="text-sm px-3 py-1.5 rounded transition
+                      {{ route == 'accueil' ? 'bg-white text-purple-700 font-semibold' : 'hover:bg-purple-600' }}">
+                Accueil
+            </a>
+
+            <a href="{{ path('a_propos') }}"
+               class="text-sm px-3 py-1.5 rounded transition
+                      {{ route == 'a_propos' ? 'bg-white text-purple-700 font-semibold' : 'hover:bg-purple-600' }}">
+                À propos
+            </a>
+
+            <a href="{{ path('contact') }}"
+               class="text-sm px-3 py-1.5 rounded transition
+                      {{ route == 'contact' ? 'bg-white text-purple-700 font-semibold' : 'hover:bg-purple-600' }}">
+                Contact
+            </a>
+
+        </div>
+    </nav>
+
+    {# ── Contenu principal ────────────────────────────────────────── #}
+    <main class="flex-1 max-w-3xl mx-auto w-full px-4 py-12">
         {% block body %}{% endblock %}
-    </body>
+    </main>
+
+    {# ── Footer ───────────────────────────────────────────────────── #}
+    <footer class="text-center text-xs text-gray-400 py-4 border-t border-gray-200">
+        Projet #2 · Symfony 7 · Pages statiques
+    </footer>
+
+</body>
 </html>
