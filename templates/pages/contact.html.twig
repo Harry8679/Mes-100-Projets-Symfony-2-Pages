@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+
+<h1 class="text-3xl font-bold text-gray-800 mb-8">{{ titre }}</h1>
+
+<div class="bg-white border border-gray-200 rounded-xl p-6">
+
+    <div class="flex items-center gap-4 mb-4 pb-4 border-b border-gray-100">
+        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center
+                    justify-center text-purple-700 font-bold">
+            H
+        </div>
+        <div>
+            <div class="font-semibold text-gray-800">Harry</div>
+            <div class="text-sm text-gray-400">Développeur Full-Stack</div>
+        </div>
+    </div>
+
+    <div class="space-y-3 text-sm">
+        <div class="flex items-center gap-3 text-gray-600">
+            <span class="text-gray-400">Email</span>
+            <a href="mailto:{{ email }}"
+               class="text-purple-600 hover:underline">{{ email }}</a>
+        </div>
+        <div class="flex items-center gap-3 text-gray-600">
+            <span class="text-gray-400">Ville</span>
+            <span>Saint-Denis, Paris</span>
+        </div>
+        <div class="flex items-center gap-3 text-gray-600">
+            <span class="text-gray-400">Dispo</span>
+            <span class="bg-green-100 text-green-700 text-xs
+                         font-medium px-2 py-0.5 rounded-full">
+                Disponible
+            </span>
+        </div>
+    </div>
+
+</div>
+
+{#
+  Projet #9 : on remplacera ce bloc statique par un vrai
+  formulaire HTML avec traitement PHP.
+#}
+<div class="mt-4 bg-amber-50 border border-amber-200
+            rounded-xl p-4 text-sm text-amber-700">
+    Formulaire interactif prévu au <strong>Projet #9</strong>.
+    Pour l'instant la page est statique.
+</div>
+
+{% endblock %}
